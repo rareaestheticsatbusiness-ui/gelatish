@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gelatish Flash Discount 🍦</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Floating ice cream decorations */
+    .decoration {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.15;
+      animation: floatAround 20s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .decoration:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .decoration:nth-child(2) { top: 20%; right: 15%; animation-delay: 3s; }
+    .decoration:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 6s; }
+    .decoration:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 9s; }
+    .decoration:nth-child(5) { top: 50%; left: 5%; animation-delay: 12s; }
+    .decoration:nth-child(6) { top: 60%; right: 5%; animation-delay: 15s; }
+
+    @keyframes floatAround {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(20px, -20px) rotate(5deg); }
+      50% { transform: translate(-15px, 15px) rotate(-5deg); }
+      75% { transform: translate(15px, 20px) rotate(3deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 650px;
+      width: 100%;
+      padding: 0 15px;
+    }
+
+    img.logo {
+      width: 180px;
+      height: auto;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.05); }
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      animation: titleGlow 2s ease infinite;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 30px rgba(255,255,255,0.3); }
+      50% { text-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 50px rgba(255,255,255,0.5); }
+    }
+
+    .discount-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 25px;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: cardPulse 3s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .discount-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes cardPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+      50% { transform: scale(1.02); box-shadow: 0 25px 70px rgba(0,0,0,0.4); }
+    }
+
+    .discount {
+      font-size: clamp(1.5rem, 6vw, 2.5rem);
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      padding: clamp(10px, 3vw, 15px) clamp(25px, 6vw, 40px);
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 40px rgba(245, 87, 108, 0.5);
+      animation: discountBounce 2s ease infinite;
+      position: relative;
+      z-index: 1;
+      word-break: break-word;
+    }
+
+    @keyframes discountBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.05) rotate(-2deg); }
+      75% { transform: scale(1.05) rotate(2deg); }
+    }
+
+    .countdown {
+      font-size: clamp(1rem, 3.5vw, 1.5rem);
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+      line-height: 1.4;
+    }
+
+    .reason {
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 0;
+      font-weight: 500;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      line-height: 1.5;
+      padding: 0 10px;
+    }
+
+    .socials {
+      display: flex;
+      gap: clamp(15px, 4vw, 25px);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      padding: 0 10px;
+    }
+
+    .socials a {
+      width: clamp(50px, 12vw, 65px);
+      height: clamp(50px, 12vw, 65px);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .socials a::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #f093fb, #f5576c, #4facfe);
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: -1;
+    }
+
+    .socials a:hover::before {
+      opacity: 1;
+    }
+
+    .socials a svg {
+      width: clamp(24px, 6vw, 32px);
+      height: clamp(24px, 6vw, 32px);
+      transition: transform 0.4s;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+    }
+
+    .socials a:hover {
+      transform: translateY(-10px) scale(1.1);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .socials a:hover svg {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    footer {
+      position: fixed;
+      bottom: 15px;
+      left: 0;
+      right: 0;
+      font-size: clamp(0.75rem, 2vw, 0.9rem);
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      width: 100%;
+      font-weight: 500;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      padding: 0 20px;
+      z-index: 100;
+    }
+
+    /* Tablet Styles */
+    @media (min-width: 481px) and (max-width: 768px) {
+      .container {
+        max-width: 550px;
+      }
+      
+      img.logo {
+        width: 160px;
+      }
+
+      .discount-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .decoration {
+        font-size: 2rem;
+      }
+    }
+
+    /* Mobile Styles */
+    @media (max-width: 480px) {
+      body {
+        padding: 15px 10px;
+        padding-bottom: 70px;
+      }
+
+      .container {
+        padding: 0 10px;
+      }
+
+      img.logo {
+        width: 130px;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin-bottom: 1rem;
+      }
+
+      .discount-card {
+        padding: 1.25rem;
+        border-radius: 20px;
+        margin-bottom: 1.5rem;
+      }
+
+      .discount {
+        padding: 10px 25px;
+        margin-bottom: 0.75rem;
+      }
+
+      .countdown {
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.5px;
+      }
+
+      .reason {
+        padding: 0 5px;
+      }
+
+      .socials {
+        gap: 15px;
+        margin-top: 1.5rem;
+      }
+
+      .decoration {
+        font-size: 1.5rem;
+      }
+
+      footer {
+        bottom: 10px;
+        padding: 0 15px;
+        line-height: 1.4;
+      }
+    }
+
+    /* Large Desktop Styles */
+    @media (min-width: 1200px) {
+      .container {
+        max-width: 700px;
+      }
+
+      img.logo {
+        width: 200px;
+      }
+
+      .discount-card {
+        padding: 3rem;
+      }
+
+      .decoration {
+        font-size: 3.5rem;
+      }
+    }
+
+    /* Extra Small Mobile */
+    @media (max-width: 360px) {
+      body {
+        padding: 10px 5px;
+        padding-bottom: 70px;
+      }
+
+      img.logo {
+        width: 110px;
+      }
+
+      .discount-card {
+        padding: 1rem;
+      }
+
+      .socials a {
+        width: 45px;
+        height: 45px;
+      }
+
+      .socials a svg {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    /* Landscape Mobile */
+    @media (max-width: 768px) and (orientation: landscape) {
+      body {
+        padding: 10px;
+        padding-bottom: 60px;
+      }
+
+      img.logo {
+        width: 100px;
+        margin-bottom: 0.5rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .discount-card {
+        padding: 1rem 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .discount {
+        font-size: 1.5rem;
+        padding: 8px 20px;
+      }
+
+      .countdown {
+        font-size: 1rem;
+      }
+
+      .reason {
+        font-size: 0.85rem;
+      }
+
+      .socials {
+        margin-top: 1rem;
+        gap: 12px;
+      }
+
+      footer {
+        font-size: 0.7rem;
+        bottom: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative floating elements -->
+  <div class="decoration">🍦</div>
+  <div class="decoration">🍨</div>
+  <div class="decoration">☕</div>
+  <div class="decoration">🧁</div>
+  <div class="decoration">🍰</div>
+  <div class="decoration">🍫</div>
+
+  <div class="container">
+    <img src="https://i.postimg.cc/MGtKXd8g/554333880-17847197067570640-6317967329325258579-n-removebg-preview.png" alt="Gelatish Logo" class="logo">
+    
+    <h1 id="flashTitle">🍦 Welcome to Gelatish!</h1>
+    
+    <div class="discount-card">
+      <div class="discount" id="discountText">Loading...</div>
+      <div class="countdown" id="countdown">Please wait...</div>
+      <div class="reason" id="reason"></div>
+    </div>
+
+    <div class="socials">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/gelatish_?igsh=bmd2dGF5ODA5MGFk" target="_blank" title="Follow us on Instagram" aria-label="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="#E1306C" viewBox="0 0 24 24">
+          <path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 2 .2 2.6.4.6.2 1 .5 1.5 1s.8.9 1 1.5c.2.6.3 1.4.4 2.6.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 2-.4 2.6-.2.6-.5 1-.9 1.5s-.9.8-1.5 1c-.6.2-1.4.3-2.6.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-2-.2-2.6-.4a3.7 3.7 0 0 1-1.5-.9c-.5-.5-.8-.9-1-1.5-.2-.6-.3-1.4-.4-2.6C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-2 .4-2.6.2-.6.5-1 .9-1.5s.9-.8 1.5-1c.6-.2 1.4-.3 2.6-.4C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 0 8.3 0 7 0c-1.4.1-2.5.3-3.4.6a5.8 5.8 0 0 0-2.1 1.3A5.8 5.8 0 0 0 .2 4.1C0 5 0 6.1 0 7.5 0 8.9 0 9.3 0 12s0 3.1.1 4.5c.1 1.4.3 2.5.6 3.4.3.9.8 1.6 1.3 2.1.6.5 1.3 1 2.1 1.3.9.3 2 .5 3.4.6 1.3.1 1.7.1 4.9.1s3.6 0 4.9-.1c1.4-.1 2.5-.3 3.4-.6.9-.3 1.6-.8 2.1-1.3.5-.6 1-1.3 1.3-2.1.3-.9.5-2 .6-3.4.1-1.3.1-1.7.1-4.9s0-3.6-.1-4.9c-.1-1.4-.3-2.5-.6-3.4a5.8 5.8 0 0 0-1.3-2.1A5.8 5.8 0 0 0 20.9.6C20 0.3 18.9.1 17.5 0 16.1 0 15.7 0 12 0z"/>
+          <circle cx="12" cy="12" r="3.2"/>
+        </svg>
+      </a>
+
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/share/1BcZ5oT7VT/" target="_blank" title="Like us on Facebook" aria-label="Facebook">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="#1877F2" viewBox="0 0 24 24">
+          <path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.3C0 23.4.6 24 1.3 24h11.5v-9.3H9.7V11h3.1V8.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.6.1 2.9.2v3.3h-2c-1.6 0-1.9.7-1.9 1.9V11h3.7l-.5 3.7h-3.2V24h6.3c.7 0 1.3-.6 1.3-1.3V1.3c0-.7-.6-1.3-1.3-1.3z"/>
+        </svg>
+      </a>
+
+      <!-- Google Reviews -->
+      <a href="https://search.google.com/local/writereview?placeid=ChIJEeknCZIBGTkR45sE4o6NdLg" target="_blank" title="Leave us a Review on Google" aria-label="Google Reviews">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+          <path fill="#4285F4" d="M488 261.8c0-17.7-1.6-35.2-4.7-52.1H249v98.7h134.3c-5.8 31.2-23.6 57.7-50.4 75.4v62.7h81.4c47.6-43.8 74.7-108.2 74.7-184.7z"/>
+          <path fill="#34A853" d="M249 512c67.5 0 124-22.4 165.3-61.2l-81.4-62.7c-22.6 15.1-51.5 23.9-83.9 23.9-64.5 0-119.2-43.6-138.7-102.1H26.2v64.2C67.6 466.3 151.6 512 249 512z"/>
+          <path fill="#FBBC05" d="M110.3 309.9c-9.5-28.6-9.5-59.6 0-88.2v-64.2H26.2c-38.5 76.7-38.5 166 0 242.7l84.1-64.3z"/>
+          <path fill="#EA4335" d="M249 97.7c35.7-.6 69.8 12.7 96.1 37.6l71.6-71.6C373 24.8 316.5 0 249 0 151.6 0 67.6 45.7 26.2 122.4l84.1 64.2C129.8 141.3 184.5 97.7 249 97.7z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- <footer>© 2025 Gelatish | Gelato • Brownies • Coffee • Shakes</footer> -->
+
+  <script>
+    // Flash sales schedule - Same for all 7 days
+    const flashSales = [
+      { 
+        days: [0, 1, 2, 3, 4, 5, 6],
+        startHour: 14,
+        endHour: 16,
+        discount: 20,
+        reason: "Afternoon special - Perfect time for a sweet treat! ☕"
+      },
+      { 
+        days: [0, 1, 2, 3, 4, 5, 6],
+        startHour: 22,
+        endHour: 24,
+        discount: 10,
+        reason: "Late night cravings deserve a discount! 🌙"
+      }
+    ];
+
+    const flashTitle = document.getElementById('flashTitle');
+    const discountText = document.getElementById('discountText');
+    const countdownEl = document.getElementById('countdown');
+    const reasonEl = document.getElementById('reason');
+
+    function formatTimeAMPM(hour) {
+      if (hour === 0 || hour === 24) return '12:00 AM';
+      const ampm = hour >= 12 ? 'PM' : 'AM';
+      const hour12 = hour % 12 || 12;
+      return `${hour12}:00 ${ampm}`;
+    }
+
+    function getCurrentOffer() {
+      const now = new Date();
+      const day = now.getDay();
+      const hour = now.getHours();
+      
+      return flashSales.find(sale => 
+        sale.days.includes(day) && 
+        hour >= sale.startHour && 
+        hour < sale.endHour
+      );
+    }
+
+    function getNextOffer() {
+      const now = new Date();
+      const day = now.getDay();
+      const hour = now.getHours();
+      
+      const todayNext = flashSales.find(sale => 
+        sale.days.includes(day) && 
+        sale.startHour > hour
+      );
+      
+      if (todayNext) return todayNext;
+      return flashSales[0];
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const currentOffer = getCurrentOffer();
+      const nextOffer = getNextOffer();
+
+      if (currentOffer) {
+        flashTitle.textContent = "🎉 Flash Discount Active!";
+        discountText.textContent = `${currentOffer.discount}% OFF`;
+        reasonEl.textContent = currentOffer.reason;
+        
+        const endTime = new Date();
+        endTime.setHours(currentOffer.endHour, 0, 0, 0);
+        const diff = endTime - now;
+
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        countdownEl.textContent = `⏰ Ends in ${hrs}h ${mins}m ${secs}s`;
+      } else if (nextOffer) {
+        flashTitle.textContent = "🍨 Next Flash Discount";
+        discountText.textContent = `${nextOffer.discount}% OFF`;
+        reasonEl.textContent = `${formatTimeAMPM(nextOffer.startHour)} - ${formatTimeAMPM(nextOffer.endHour)} • ${nextOffer.reason}`;
+        
+        const startTime = new Date();
+        const currentDay = now.getDay();
+        const currentHour = now.getHours();
+        
+        if (nextOffer.days.includes(currentDay) && nextOffer.startHour > currentHour) {
+          startTime.setHours(nextOffer.startHour, 0, 0, 0);
+        } else {
+          startTime.setDate(startTime.getDate() + 1);
+          startTime.setHours(nextOffer.startHour, 0, 0, 0);
+        }
+        
+        const diff = startTime - now;
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        countdownEl.textContent = `Starts in ${hrs}h ${mins}m ${secs}s`;
+      } else {
+        flashTitle.textContent = "💤 See You Soon!";
+        discountText.textContent = "Check Back Later";
+        reasonEl.textContent = "More sweet deals coming your way!";
+        countdownEl.textContent = "";
+      }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
